@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Excel Functions Tutorial — SUM / AVG / MIN / MAX / COUNT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="bg-primary text-white py-4 mb-4">
+    <div class="container">
+      <h1 class="h3 mb-1">Excel Functions: SUM(), AVG(), MIN(), MAX(), COUNT()</h1>
+      <p class="mb-0">Sample data, example formulas, and interactive results (HTML + Bootstrap)</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row">
+      <div class="col-lg-7">
+        <section class="mb-4">
+          <h2 class="h5">Sample Data</h2>
+          <p>Numeric column used to demonstrate each function. Add/remove rows to see live updates.</p>
+          <div class="table-responsive">
+            <table class="table table-striped" id="data-table">
+              <thead>
+                <tr>
+                  <th>Item</th>
+                  <th>Category</th>
+                  <th>Units Sold</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Apples</td>
+                  <td>Fruit</td>
+                  <td class="num">30</td>
+                  <td class="num">0.75</td>
+                </tr>
+                <tr>
+                  <td>Bananas</td>
+                  <td>Fruit</td>
+                  <td class="num">20</td>
+                  <td class="num">0.50</td>
+                </tr>
+                <tr>
+                  <td>Carrots</td>
+                  <td>Vegetable</td>
+                  <td class="num">15</td>
+                  <td class="num">0.60</td>
+                </tr>
+                <tr>
+                  <td>Dates</td>
+                  <td>Dried Fruit</td>
+                  <td class="num">12</td>
+                  <td class="num">1.20</td>
+                </tr>
+                <tr>
+                  <td>Eggplant</td>
+                  <td>Vegetable</td>
+                  <td class="num">8</td>
+                  <td class="num">1.10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="mb-3">
+            <button id="add-row" class="btn btn-outline-secondary btn-sm">Add random row</button>
+            <button id="clear-rows" class="btn btn-outline-danger btn-sm">Clear extra rows</button>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="h5">Function Examples & Meaning</h2>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item">
+              <strong>SUM(range)</strong>: Adds all numeric values in the range. Example: <em>=SUM(C2:C6)</em> → totals Units Sold.
+            </li>
+            <li class="list-group-item">
+              <strong>AVG(range)</strong>: Average (mean) of numeric values. Example: <em>=AVERAGE(D2:D6)</em> → average Price.
+            </li>
+            <li class="list-group-item">
+              <strong>MIN(range)</strong>: Smallest numeric value. Example: <em>=MIN(C2:C6)</em> → smallest Units Sold.
+            </li>
+            <li class="list-group-item">
+              <strong>MAX(range)</strong>: Largest numeric value. Example: <em>=MAX(D2:D6)</em> → highest Price.
+            </li>
+            <li class="list-group-item">
+              <strong>COUNT(range)</strong>: Counts cells that contain numbers. Example: <em>=COUNT(C2:C6)</em> → number of numeric entries.
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="col-lg-5">
+        <div class="card mb-3">
+          <div class="card-body">
+            <h3 class="h6">Interactive Results</h3>
+            <p class="text-muted small">These values are calculated from numeric cells in the table.</p>
+            <div class="row text-center gx-2 gy-2">
+              <div class="col-6">
+                <div class="result-box">
+                  <div class="label">SUM (Units Sold)</div>
+                  <div id="sum-units" class="value-display">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="result-box">
+                  <div class="label">SUM (Price)</div>
+                  <div id="sum-price" class="value-display">—</div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="result-box">
+                  <div class="label">AVG (Price)</div>
+                  <div id="avg-price" class="value-display">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="result-box">
+                  <div class="label">COUNT (Units)</div>
+                  <div id="count-units" class="value-display">—</div>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <div class="result-box">
+                  <div class="label">MIN (Units)</div>
+                  <div id="min-units" class="value-display">—</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="result-box">
+                  <div class="label">MAX (Price)</div>
+                  <div id="max-price" class="value-display">—</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-body">
+            <h3 class="h6">Quick Tips</h3>
+            <ul>
+              <li>Use ranges like <em>C2:C6</em> in Excel for these functions.</li>
+              <li>COUNT only counts numeric cells; use <em>COUNTA</em> to count non-empty cells.</li>
+              <li>Empty or text cells are ignored by SUM/AVERAGE/MIN/MAX unless coerced to numbers.</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="bg-light py-3">
+    <div class="container text-muted small">Sridhar Raj P - Full Satck [React JS , SpringBoot] & Data Analytics [Power BI]</div>
+  </footer>
+
+  <script>
+    // Utility: read numeric cells by column index within rows
+    function getColumnValues(colIndex) {
+      const rows = document.querySelectorAll('#data-table tbody tr');
+      const values = [];
+      rows.forEach(r => {
+        const cells = r.querySelectorAll('td');
+        if (cells[colIndex]) {
+          const text = cells[colIndex].textContent.trim();
+          const n = parseFloat(text);
+          if (!isNaN(n)) values.push(n);
+        }
+      });
+      return values;
+    }
+
+    function computeAndRender() {
+      // Units Sold at column index 2, Price at index 3
+      const units = getColumnValues(2);
+      const prices = getColumnValues(3);
+
+      const sum = arr => arr.reduce((a,b)=>a+b,0);
+      const avg = arr => arr.length ? sum(arr)/arr.length : null;
+      const min = arr => arr.length ? Math.min(...arr) : null;
+      const max = arr => arr.length ? Math.max(...arr) : null;
+
+      document.getElementById('sum-units').textContent = units.length ? sum(units).toFixed(2) : '—';
+      document.getElementById('sum-price').textContent = prices.length ? sum(prices).toFixed(2) : '—';
+      document.getElementById('avg-price').textContent = prices.length ? avg(prices).toFixed(2) : '—';
+      document.getElementById('count-units').textContent = units.length ? units.length : '0';
+      document.getElementById('min-units').textContent = units.length ? min(units) : '—';
+      document.getElementById('max-price').textContent = prices.length ? max(prices) : '—';
+    }
+
+    // Add a random row for quick testing
+    document.getElementById('add-row').addEventListener('click', () => {
+      const items = ['Figs','Grapes','Honeydew','Iceberg Lettuce','Jalapeño'];
+      const cats = ['Fruit','Vegetable','Dried Fruit'];
+      const units = Math.floor(Math.random()*40)+1;
+      const price = (Math.random()*2+0.3).toFixed(2);
+      const tbody = document.querySelector('#data-table tbody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${items[Math.floor(Math.random()*items.length)]}</td>`+
+                     `<td>${cats[Math.floor(Math.random()*cats.length)]}</td>`+
+                     `<td class="num">${units}</td>`+
+                     `<td class="num">${price}</td>`;
+      tbody.appendChild(tr);
+      computeAndRender();
+    });
+
+    // Remove rows beyond initial sample (keeps 5)
+    document.getElementById('clear-rows').addEventListener('click', () => {
+      const tbody = document.querySelector('#data-table tbody');
+      while (tbody.children.length > 5) tbody.removeChild(tbody.lastChild);
+      computeAndRender();
+    });
+
+    // Recompute periodically
+    setInterval(computeAndRender, 600);
+    computeAndRender();
+  </script>
+</body>
+</html>
