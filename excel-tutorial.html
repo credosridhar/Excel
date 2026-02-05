@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel - Math and Functions Tutorial</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2E86AB;
+            --secondary-color: #A23B72;
+            --success-color: #06A77D;
+            --warning-color: #F18F01;
+            --light-bg: #F8F9FA;
+            --dark-text: #212529;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-section h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .breadcrumb {
+            background-color: white;
+            padding: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-top: 40px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 15px;
+        }
+
+        .function-card {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .function-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .function-name {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .function-syntax {
+            background-color: #f5f5f5;
+            border-radius: 4px;
+            padding: 12px;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-size: 0.95rem;
+            border-left: 3px solid var(--warning-color);
+        }
+
+        .function-description {
+            color: #666;
+            font-size: 1rem;
+            margin: 15px 0;
+        }
+
+        .example-table {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .example-table table {
+            margin-bottom: 0;
+        }
+
+        .example-table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .example-table th {
+            padding: 12px;
+            font-weight: 600;
+        }
+
+        .example-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .example-table tbody tr:hover {
+            background-color: #f0f7ff;
+        }
+
+        .badge-function {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .alert-tip {
+            background-color: #e8f5e9;
+            border-left: 4px solid var(--success-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .alert-tip strong {
+            color: var(--success-color);
+        }
+
+        .alert-warning {
+            background-color: #fff3e0;
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .alert-warning strong {
+            color: var(--warning-color);
+        }
+
+        .sample-data-container {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .data-meaning {
+            background-color: #f0f7ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .data-meaning h6 {
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .footer-section {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .code-block {
+            background-color: #2b2b2b;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+        }
+
+        .highlight-yellow {
+            background-color: #fff59d;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+            }
+
+            .function-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container-lg">
+            <span class="navbar-brand fw-bold">📊 Code with Sridhar</span>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="header-section">
+        <div class="container-lg">
+            <h1>Excel - Math and Functions Tutorial</h1>
+            <p>Master Essential Formulas for Data Analysis and Calculations</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb container-lg mt-3">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Home</a></li>
+                <li class="breadcrumb-item"><a href="#" class="text-decoration-none">Tutorials</a></li>
+                <li class="breadcrumb-item active">Excel Functions</li>
+            </ol>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container-lg my-5">
+        <!-- Introduction -->
+        <section class="mb-5">
+            <h2 class="section-title">📌 Introduction</h2>
+            <p>Excel is one of the most powerful tools for data analysis and calculations. This tutorial covers the essential <span class="highlight-yellow">Math and Statistical Functions</span> that will help you become proficient in Excel. Each function includes syntax, examples, and real-world applications.</p>
+        </section>
+
+        <!-- Basic Math Functions -->
+        <section class="mb-5">
+            <h2 class="section-title">📐 Basic Math Functions</h2>
+
+            <!-- SUM Function -->
+            <div class="function-card">
+                <span class="badge-function">Basic</span>
+                <div class="function-name">=SUM()</div>
+                <div class="function-syntax">=SUM(number1, [number2], ...)</div>
+                <p class="function-description">
+                    Adds all the numbers in a range of cells. This is one of the most frequently used functions in Excel for calculating totals.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Q1 Sales</td>
+                                <td>$50,000</td>
+                            </tr>
+                            <tr>
+                                <td>Q2 Sales</td>
+                                <td>$65,000</td>
+                            </tr>
+                            <tr>
+                                <td>Q3 Sales</td>
+                                <td>$72,000</td>
+                            </tr>
+                            <tr style="background-color: #fff3e0; font-weight: bold;">
+                                <td>=SUM(B2:B4)</td>
+                                <td>$187,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>The SUM function totals all quarterly sales. Instead of manually adding each value, Excel automatically sums the range B2:B4 to give us the total annual sales of $187,000.</p>
+                </div>
+                <div class="alert-tip">
+                    <strong>✓ Tip:</strong> You can also use the shortcut: Select cells and press Alt + =
+                </div>
+            </div>
+
+            <!-- AVERAGE Function -->
+            <div class="function-card">
+                <span class="badge-function">Basic</span>
+                <div class="function-name">=AVERAGE()</div>
+                <div class="function-syntax">=AVERAGE(number1, [number2], ...)</div>
+                <p class="function-description">
+                    Calculates the arithmetic mean of numbers. Useful for finding average values across datasets.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Test Scores</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Test 1</td>
+                                <td>85</td>
+                            </tr>
+                            <tr>
+                                <td>Test 2</td>
+                                <td>92</td>
+                            </tr>
+                            <tr>
+                                <td>Test 3</td>
+                                <td>78</td>
+                            </tr>
+                            <tr style="background-color: #fff3e0; font-weight: bold;">
+                                <td>=AVERAGE(B2:B4)</td>
+                                <td>85</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>The average of three test scores (85+92+78)/3 = 85. This helps identify typical performance across multiple assessments.</p>
+                </div>
+            </div>
+
+            <!-- COUNT Function -->
+            <div class="function-card">
+                <span class="badge-function">Basic</span>
+                <div class="function-name">=COUNT()</div>
+                <div class="function-syntax">=COUNT(value1, [value2], ...)</div>
+                <p class="function-description">
+                    Counts the number of cells containing numerical values. Text and blank cells are ignored.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Data Point</th>
+                                <th>Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Item 1</td>
+                                <td>100</td>
+                            </tr>
+                            <tr>
+                                <td>Item 2</td>
+                                <td>200</td>
+                            </tr>
+                            <tr>
+                                <td>Item 3</td>
+                                <td>N/A</td>
+                            </tr>
+                            <tr style="background-color: #fff3e0; font-weight: bold;">
+                                <td>=COUNT(B2:B4)</td>
+                                <td>2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>COUNT returns 2 because only cells B2 and B3 contain numbers. The "N/A" text in B4 is not counted.</p>
+                </div>
+            </div>
+
+            <!-- MIN & MAX Functions -->
+            <div class="function-card">
+                <span class="badge-function">Basic</span>
+                <div class="function-name">=MIN() and =MAX()</div>
+                <div class="function-syntax">=MIN(number1, [number2], ...)<br>=MAX(number1, [number2], ...)</div>
+                <p class="function-description">
+                    MIN returns the smallest value, while MAX returns the largest value in a dataset.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Temperature Data</th>
+                                <th>Celsius</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Monday</td>
+                                <td>22</td>
+                            </tr>
+                            <tr>
+                                <td>Tuesday</td>
+                                <td>28</td>
+                            </tr>
+                            <tr>
+                                <td>Wednesday</td>
+                                <td>18</td>
+                            </tr>
+                            <tr style="background-color: #e8f5e9;">
+                                <td>=MIN(B2:B4)</td>
+                                <td>18</td>
+                            </tr>
+                            <tr style="background-color: #fff3e0; font-weight: bold;">
+                                <td>=MAX(B2:B4)</td>
+                                <td>28</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>MIN identifies the coldest day (18°C) while MAX identifies the warmest day (28°C). Perfect for analyzing ranges and identifying extremes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Advanced Math Functions -->
+        <section class="mb-5">
+            <h2 class="section-title">🔢 Advanced Math Functions</h2>
+
+            <!-- ROUND Function -->
+            <div class="function-card">
+                <span class="badge-function">Advanced</span>
+                <div class="function-name">=ROUND()</div>
+                <div class="function-syntax">=ROUND(number, num_digits)</div>
+                <p class="function-description">
+                    Rounds a number to a specified number of decimal places. Positive numbers round decimals, negative round to the left of the decimal.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Original Value</th>
+                                <th>Formula</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>3.14159</td>
+                                <td>=ROUND(A2,2)</td>
+                                <td>3.14</td>
+                            </tr>
+                            <tr>
+                                <td>45.67</td>
+                                <td>=ROUND(A3,0)</td>
+                                <td>46</td>
+                            </tr>
+                            <tr>
+                                <td>1234.5</td>
+                                <td>=ROUND(A4,-2)</td>
+                                <td>1200</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p><strong>Row 1:</strong> Rounds to 2 decimal places (π becomes 3.14)<br>
+                    <strong>Row 2:</strong> Rounds to whole number (46)<br>
+                    <strong>Row 3:</strong> Rounds to nearest hundred (1200)</p>
+                </div>
+            </div>
+
+            <!-- ABS Function -->
+            <div class="function-card">
+                <span class="badge-function">Advanced</span>
+                <div class="function-name">=ABS()</div>
+                <div class="function-syntax">=ABS(number)</div>
+                <p class="function-description">
+                    Returns the absolute value (positive version) of a number. Removes negative signs.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Value</th>
+                                <th>=ABS()</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>-50</td>
+                                <td>50</td>
+                            </tr>
+                            <tr>
+                                <td>-125.5</td>
+                                <td>125.5</td>
+                            </tr>
+                            <tr>
+                                <td>75</td>
+                                <td>75</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>ABS converts all values to positive. Useful for calculating distances or comparing magnitudes regardless of direction.</p>
+                </div>
+            </div>
+
+            <!-- POWER & SQRT Functions -->
+            <div class="function-card">
+                <span class="badge-function">Advanced</span>
+                <div class="function-name">=POWER() and =SQRT()</div>
+                <div class="function-syntax">=POWER(number, power)<br>=SQRT(number)</div>
+                <p class="function-description">
+                    POWER raises a number to a power (exponent). SQRT finds the square root.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Operation</th>
+                                <th>Formula</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2 squared</td>
+                                <td>=POWER(2,2)</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>3 cubed</td>
+                                <td>=POWER(3,3)</td>
+                                <td>27</td>
+                            </tr>
+                            <tr>
+                                <td>Square root of 16</td>
+                                <td>=SQRT(16)</td>
+                                <td>4</td>
+                            </tr>
+                            <tr>
+                                <td>Square root of 2</td>
+                                <td>=SQRT(2)</td>
+                                <td>1.414</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>These functions handle exponential calculations. For example, POWER(2,10) = 1024 is useful in computer science, and SQRT finds the side length of squares.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conditional Functions -->
+        <section class="mb-5">
+            <h2 class="section-title">❓ Conditional Functions</h2>
+
+            <!-- IF Function -->
+            <div class="function-card">
+                <span class="badge-function">Conditional</span>
+                <div class="function-name">=IF()</div>
+                <div class="function-syntax">=IF(logical_test, value_if_true, value_if_false)</div>
+                <p class="function-description">
+                    Tests a condition and returns one value if TRUE, another if FALSE. The foundation of decision-making in spreadsheets.
+                </p>
+                <div class="code-block">
+=IF(B2>=75, "PASS", "FAIL")<br>
+=IF(A2>100, A2*0.10, A2*0.05)
+                </div>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Score</th>
+                                <th>=IF(B2>=75, "PASS", "FAIL")</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>85</td>
+                                <td><span style="color: var(--success-color); font-weight: bold;">PASS</span></td>
+                            </tr>
+                            <tr>
+                                <td>62</td>
+                                <td><span style="color: var(--warning-color); font-weight: bold;">FAIL</span></td>
+                            </tr>
+                            <tr>
+                                <td>92</td>
+                                <td><span style="color: var(--success-color); font-weight: bold;">PASS</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>The IF function checks if each score is >= 75. Scores of 85 and 92 show "PASS", while 62 shows "FAIL". This automates pass/fail decisions.</p>
+                </div>
+                <div class="alert-warning">
+                    <strong>⚠️ Note:</strong> You can nest multiple IF functions: =IF(B2>=90,"A",IF(B2>=80,"B","C"))
+                </div>
+            </div>
+
+            <!-- SUMIF Function -->
+            <div class="function-card">
+                <span class="badge-function">Conditional</span>
+                <div class="function-name">=SUMIF()</div>
+                <div class="function-syntax">=SUMIF(range, criteria, [sum_range])</div>
+                <p class="function-description">
+                    Sums only the values that meet a specific criterion. Great for selective calculations.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Region</th>
+                                <th>Sales</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>North</td>
+                                <td>$50,000</td>
+                            </tr>
+                            <tr>
+                                <td>South</td>
+                                <td>$45,000</td>
+                            </tr>
+                            <tr>
+                                <td>North</td>
+                                <td>$62,000</td>
+                            </tr>
+                            <tr>
+                                <td>South</td>
+                                <td>$55,000</td>
+                            </tr>
+                            <tr style="background-color: #fff3e0; font-weight: bold;">
+                                <td>=SUMIF(A2:A5,"North",B2:B5)</td>
+                                <td>$112,000</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>SUMIF adds only the sales where the region is "North" ($50,000 + $62,000 = $112,000). This is much more powerful than summing everything.</p>
+                </div>
+            </div>
+
+            <!-- COUNTIF Function -->
+            <div class="function-card">
+                <span class="badge-function">Conditional</span>
+                <div class="function-name">=COUNTIF()</div>
+                <div class="function-syntax">=COUNTIF(range, criteria)</div>
+                <p class="function-description">
+                    Counts cells that meet a specific criterion. Similar to COUNT but with conditions.
+                </p>
+                <div class="example-table">
+                    <table class="table table-sm">
+                        <thead>
+                            <tr>
+                                <th>Product Status</th>
+                                <th>Quantity</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>In Stock</td>
+                                <td>150</td>
+                            </tr>
+                            <tr>
+                                <td>Out of Stock</td>
+                                <td>0</td>
+                            </tr>
+                            <tr>
+                                <td>In Stock</td>
+                                <td>200</td>
+                            </tr>
+                            <tr>
+                                <td>Low Stock</td>
+                                <td>25</td>
+                            </tr>
+                            <tr style="background-color: #fff3e0; font-weight: bold;">
+                                <td>=COUNTIF(A2:A5,"In Stock")</td>
+                                <td>2</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="data-meaning">
+                    <h6>💡 Meaning & Explanation</h6>
+                    <p>COUNTIF counts how many items have "In Stock" status. The result is 2, indicating that 2 products are in stock.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sample Data with Real-World Scenario -->
+        <section class="mb-5">
+            <h2 class="section-title">📊 Real-World Sample Data Scenario</h2>
+
+            <div class="sample-data-container">
+                <h4>Company Sales Performance Data - Q1 2026</h4>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-primary">
+                            <tr>
+                                <th>Salesperson</th>
+                                <th>Region</th>
+                                <th>Sales ($)</th>
+                                <th>Commissions</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Smith</td>
+                                <td>North</td>
+                                <td>75,000</td>
+                                <td>=B2*0.10</td>
+                                <td>=IF(C2>=50000,"Target Met","Below Target")</td>
+                            </tr>
+                            <tr>
+                                <td>Sarah Johnson</td>
+                                <td>South</td>
+                                <td>95,000</td>
+                                <td>=B3*0.10</td>
+                                <td>=IF(C3>=50000,"Target Met","Below Target")</td>
+                            </tr>
+                            <tr>
+                                <td>Mike Davis</td>
+                                <td>East</td>
+                                <td>45,000</td>
+                                <td>=B4*0.10</td>
+                                <td>=IF(C4>=50000,"Target Met","Below Target")</td>
+                            </tr>
+                            <tr>
+                                <td>Lisa Anderson</td>
+                                <td>West</td>
+                                <td>88,000</td>
+                                <td>=B5*0.10</td>
+                                <td>=IF(C5>=50000,"Target Met","Below Target")</td>
+                            </tr>
+                            <tr style="background-color: #e8f5e9; font-weight: bold;">
+                                <td colspan="2">TOTALS</td>
+                                <td>=SUM(C2:C5)</td>
+                                <td>=SUM(D2:D5)</td>
+                                <td>=COUNTIF(E2:E5,"Target Met")</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="data-meaning">
+                    <h6>💡 Data Meanings & Explanations:</h6>
+                    <ul style="margin-bottom: 0;">
+                        <li><strong>Salesperson:</strong> Employee name representing the sales team member</li>
+                        <li><strong>Region:</strong> Geographic area (North, South, East, West) where they operate</li>
+                        <li><strong>Sales ($):</strong> Total revenue generated in dollars during Q1</li>
+                        <li><strong>Commissions:</strong> Calculated as 10% of sales using formula =B*0.10</li>
+                        <li><strong>Status:</strong> Automatically determined - "Target Met" if sales ≥ $50,000, otherwise "Below Target"</li>
+                        <li><strong>TOTALS Row:</strong> Sums all sales, calculates total commissions, counts how many met targets</li>
+                    </ul>
+                </div>
+
+                <div class="alert-tip">
+                    <strong>✓ Practical Application:</strong> This type of spreadsheet helps managers quickly identify top performers (Sarah with $95K), commission payments, and who needs performance improvement (Mike at $45K).
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="mb-5">
+            <h2 class="section-title">⭐ Best Practices & Tips</h2>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="function-card">
+                        <h5>✅ DO's</h5>
+                        <ul>
+                            <li>Use cell references (A1) instead of hardcoding values</li>
+                            <li>Name ranges for complex formulas: "Sales_Data"</li>
+                            <li>Always add comments to complex formulas</li>
+                            <li>Use absolute references ($A$1) for fixed values</li>
+                            <li>Format cells for currency, percentage, and date</li>
+                            <li>Test formulas with sample data first</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="function-card">
+                        <h5>❌ DON'Ts</h5>
+                        <ul>
+                            <li>Never hard-code numbers in formulas</li>
+                            <li>Avoid circular references (formula referencing itself)</li>
+                            <li>Don't skip error checking (use IFERROR)</li>
+                            <li>Avoid overly complex nested IFs</li>
+                            <li>Don't leave blank rows or columns in data</li>
+                            <li>Never forget to include headers in data</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="mb-5">
+            <h2 class="section-title">🎓 Key Takeaways</h2>
+            <div class="alert alert-info border-0" style="background-color: #e8f5ff; border-left: 4px solid var(--primary-color);">
+                <h5 style="color: var(--primary-color);">Essential Functions You've Learned:</h5>
+                <p><strong>Basic:</strong> SUM, AVERAGE, COUNT, MIN, MAX</p>
+                <p><strong>Math:</strong> ROUND, ABS, POWER, SQRT</p>
+                <p><strong>Conditional:</strong> IF, SUMIF, COUNTIF</p>
+                <p class="mb-0">Practice these functions regularly to master Excel and unlock powerful data analysis capabilities!</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container-lg">
+            <h6 class="mb-3">Code with Sridhar - Excel Tutorial</h6>
+            <p class="mb-2">Learn Excel functions and master data analysis</p>
+            <p style="font-size: 0.9rem; opacity: 0.8;">© 2026 All Rights Reserved | Tutorial Page Created for Learning Purposes</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
